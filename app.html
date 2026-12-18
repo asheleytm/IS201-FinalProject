@@ -1,0 +1,331 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Budget Calculator</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f1e8;
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            margin: 0;
+        }
+
+        header {
+            background-color: #294c60;
+            color: white;
+            text-align: center;
+            padding: 35px;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background-color: #294c60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #416b80;
+        }
+
+        .reset {
+            background-color: #777;
+        }
+
+        #result {
+            background-color: #e1e8eb;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 10px;
+            line-height: 1.8;
+        }
+
+        .navigation {
+            text-align: center;
+            padding: 20px;
+        }
+
+        a {
+            color: #294c60;
+            font-weight: bold;
+        }
+
+        .bar {
+            height: 12px;
+            background-color: #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            background-color: #628d9b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Your Next Adventure</h1>
+    <p>Plan your journey without breaking your budget</p>
+</header>
+
+<div class="navigation">
+    <a href="scratch.html">Back to Travel Website</a> |
+    <a href="index.html">Professional Website</a>
+</div>
+
+<div class="container">
+
+    <h2>Travel Budget Calculator</h2>
+
+    <form id="budgetForm">
+
+        <label for="destination">Choose your destination</label>
+
+        <select id="destination" onchange="changeImage()">
+            <option value="Kyrgyzstan">Kyrgyzstan</option>
+            <option value="South Africa">South Africa</option>
+            <option value="Morocco">Morocco</option>
+        </select>
+
+        <img id="destinationImage"
+             src="images/Kyrg_images.jpg"
+             alt="Kyrgyzstan">
+
+        <label for="days">Number of travel days</label>
+        <input type="number" id="days" value="7"
+               min="1" step="1" required>
+
+        <label for="flight">Round-trip flight cost ($)</label>
+        <input type="number" id="flight" value="800"
+               min="0" step="0.01" required>
+
+        <label for="hotel">Accommodation per night ($)</label>
+        <input type="number" id="hotel" value="60"
+               min="0" step="0.01" required>
+
+        <label for="food">Food per day ($)</label>
+        <input type="number" id="food" value="25"
+               min="0" step="0.01" required>
+
+        <label for="transport">Transportation per day ($)</label>
+        <input type="number" id="transport" value="15"
+               min="0" step="0.01" required>
+
+        <label for="activities">Activities per day ($)</label>
+        <input type="number" id="activities" value="30"
+               min="0" step="0.01" required>
+
+        <label for="budget">Your total available budget ($)</label>
+        <input type="number" id="budget" value="2000"
+               min="0" step="0.01" required>
+
+        <button type="submit">Calculate My Trip</button>
+
+        <button type="reset" class="reset">
+            Reset Calculator
+        </button>
+
+    </form>
+
+    <div id="result" aria-live="polite">
+        Enter your estimated expenses to calculate your trip cost.
+    </div>
+
+    <p style="font-size: 12px; color: #666;">
+        All amounts are in USD. Costs are illustrative
+        and can be adjusted to reflect your travel plans.
+    </p>
+
+</div>
+
+<footer>
+    Created by Asheley Munoz | IS 201
+</footer>
+
+<script>
+
+    function changeImage() {
+        const destination =
+            document.getElementById("destination").value;
+
+        const image =
+            document.getElementById("destinationImage");
+
+        if (destination === "Kyrgyzstan") {
+            image.src = "images/Kyrg_images.jpg";
+        } else if (destination === "South Africa") {
+            image.src = "images/southafrica_images.jpeg";
+        } else {
+            image.src = "images/morocco_images.jpeg";
+        }
+
+        image.alt = destination;
+    }
+
+    function money(amount) {
+        return amount.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD"
+        });
+    }
+
+    function calculateBudget(event) {
+
+        event.preventDefault();
+
+        const destination =
+            document.getElementById("destination").value;
+
+        const days =
+            Number(document.getElementById("days").value);
+
+        const flight =
+            Number(document.getElementById("flight").value);
+
+        const hotel =
+            Number(document.getElementById("hotel").value);
+
+        const food =
+            Number(document.getElementById("food").value);
+
+        const transport =
+            Number(document.getElementById("transport").value);
+
+        const activities =
+            Number(document.getElementById("activities").value);
+
+        const budget =
+            Number(document.getElementById("budget").value);
+
+        const accommodation = hotel * (days - 1);
+        const foodTotal = food * days;
+        const transportTotal = transport * days;
+        const activitiesTotal = activities * days;
+
+        const total = flight + accommodation +
+            foodTotal + transportTotal + activitiesTotal;
+
+        const remaining = budget - total;
+
+        let message;
+
+        if (remaining >= 0) {
+            message = `<p style="color: green;">
+                Great news! Your trip is within budget.
+                You have ${money(remaining)} remaining.
+                </p>`;
+        } else {
+            message = `<p style="color: #b33a3a;">
+                Your trip is ${money(Math.abs(remaining))}
+                over budget. Consider reducing your expenses.
+                </p>`;
+        }
+
+        const expenses = [
+            ["Flights", flight],
+            ["Accommodation", accommodation],
+            ["Food", foodTotal],
+            ["Transportation", transportTotal],
+            ["Activities", activitiesTotal]
+        ];
+
+        let breakdown = "";
+
+        expenses.forEach(function(expense) {
+            const percentage = total > 0
+                ? expense[1] / total * 100 : 0;
+
+            breakdown += `
+                <p>${expense[0]}: ${money(expense[1])}</p>
+                <div class="bar">
+                    <div class="fill"
+                         style="width: ${percentage}%">
+                    </div>
+                </div>`;
+        });
+
+        document.getElementById("result").innerHTML = `
+            <h2>Your Trip to ${destination}</h2>
+            <p>Duration: ${days} days</p>
+            <h2>Estimated Total: ${money(total)}</h2>
+            <p>Average daily cost: ${money(total / days)}</p>
+            ${breakdown}
+            ${message}
+        `;
+    }
+
+    document.getElementById("budgetForm")
+        .addEventListener("submit", calculateBudget);
+
+    document.getElementById("budgetForm")
+        .addEventListener("reset", function() {
+            setTimeout(function() {
+                changeImage();
+                document.getElementById("result").innerHTML =
+                    "Enter your estimated expenses to calculate your trip cost.";
+            }, 0);
+        });
+
+</script>
+
+</body>
+</html>
